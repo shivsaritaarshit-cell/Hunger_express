@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff7600">
+<title>The Hunger's Express</title>
+<style>
+:root{--orange:#ff7600;--orange2:#ff9b22;--cream:#fff5e8;--dark:#222;--muted:#6c6c6c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--dark)}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background-image:linear-gradient(#fff5e8e8,#fff5e8e8),url("assets/hunger-logo.jpg");background-size:auto,230px 230px;background-repeat:no-repeat,repeat;background-position:center,center;opacity:.85}
+.app{max-width:900px;margin:auto;background:#ffffffd9;min-height:100vh}
+header{background:linear-gradient(135deg,var(--orange),var(--orange2));padding:22px 18px 34px;text-align:center;border-radius:0 0 30px 30px}
+.logo{width:220px;height:220px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:7px solid white;box-shadow:0 8px 25px #0004}
+h1{color:#fff;margin:0;font-size:30px}.tag{color:#fff;margin:5px 0 0;font-size:13px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-18px 14px 15px;position:relative}
+.card{background:#fff;border-radius:16px;padding:14px 7px;text-align:center;box-shadow:0 5px 18px #0002}.card b{display:block;font-size:12px}.card span{font-size:10px;color:var(--muted)}
+.search{margin:12px 14px;padding:13px 16px;border:1px solid #ffd2a5;background:white;border-radius:25px}.search input{width:100%;border:0;outline:0;font-size:15px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:8px 14px}.tabs button{border:1px solid #ffd0a1;background:#fff;border-radius:22px;padding:10px 15px;white-space:nowrap;font-weight:700}.tabs button.active{background:var(--orange);color:#fff}
+section{margin:14px}.sectionTitle{background:linear-gradient(90deg,var(--orange),var(--orange2));color:#fff;padding:13px 16px;border-radius:13px;font-size:20px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.item{background:#fff;border:1px solid #eee;border-radius:15px;padding:12px;box-shadow:0 3px 12px #0000000d}.item h3{font-size:15px;margin:0 0 6px}.desc{font-size:11px;color:var(--muted);line-height:1.4}.price{color:var(--orange);font-weight:900;font-size:16px;margin-top:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.add{border:0;background:var(--orange);color:#fff;padding:8px 12px;border-radius:8px;font-weight:800}
+.offer{background:#fff;border:1px solid #ffd4ad;border-radius:14px;padding:14px;margin:8px 0}.offer b{color:var(--orange)}.offer p{margin:5px 0;font-size:12px}
+.location{background:#fff;border:1px solid #ffd4ad;border-radius:15px;padding:15px;line-height:1.5;font-size:13px}
+.bottom{position:sticky;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px;z-index:5}.bottom button{border:0;background:none;font-size:11px;color:#555}.bottom span{display:block;font-size:21px;margin-bottom:3px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:flex-end}.modal.show{display:flex}.sheet{width:min(900px,100%);background:#fff;border-radius:22px 22px 0 0;padding:18px;max-height:85vh;overflow:auto}.close{float:right;border:0;border-radius:50%;width:34px;height:34px}.cartrow{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0}.field{width:100%;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:9px}.checkout{width:100%;padding:14px;margin-top:10px;border:0;border-radius:10px;background:var(--orange);color:white;font-weight:900;font-size:16px}
+@media(max-width:600px){.quick{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.logo{width:190px;height:190px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<img class="logo" src="assets/hunger-logo.jpg" alt="The Hunger's Express logo">
+<h1>THE HUNGER'S EXPRESS 🍕</h1>
+<p class="tag">PURITY IS OUR FIRST PRIORITY</p>
+</header>
+
+<div class="quick">
+<div class="card">🛵<b>Free Delivery</b><span>Under 3 km • Min ₹200</span></div>
+<div class="card">🕐<b>Open Now</b><span>11:30 AM – 8:00 PM</span></div>
+<div class="card">📞<b>Call Us</b><span>62808 75701</span></div>
+<div class="card">💬<b>WhatsApp</b><span>Quick ordering</span></div>
+</div>
+
+<div class="search"><input id="search" placeholder="Search food, pizza, momos..." oninput="render()"></div>
+<div class="tabs" id="tabs"></div>
+
+<main id="menu"></main>
+
+<section>
+<div class="sectionTitle">🎁 OFFERS & COMBOS</div>
+<div class="offer"><b>Combo ₹89</b><p>Grill Burger + Fries + Coke</p></div>
+<div class="offer"><b>Combo ₹109</b><p>Grill Sandwich + Fries + Coke</p></div>
+<div class="offer"><b>Combo ₹149</b><p>Fresh Farm Pizza + Fries + Coke</p></div>
+<div class="offer"><b>Combo ₹399</b><p>Large Pizza + Large Fries ×2 + Coke</p></div>
+<div class="offer"><b>Pizza Offers</b><p>1 Large Pizza = 1 Coke Free • 2 Medium Pizza = 1 Coke Free • 3 Small Pizza = 1 Coke Free • Buy 5 Burgers & get 1 Burger Free</p></div>
+</section>
+
+<section class="location">
+<b>📍 Visit The Hunger's Express</b><br>
+Kharota Road, near Bharat Gas Agency, Kangra, Himachal Pradesh, India<br><br>
+🚴 Free home delivery within 3 km on a minimum order of ₹200.<br>
+📞 62808 75701 / 88941 14594
+</section>
+
+<nav class="bottom">
+<button onclick="scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Home</button>
+<button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})"><span>🍕</span>Menu</button>
+<button onclick="openCart()"><span>🛒</span>Cart (<b id="count">0</b>)</button>
+<button onclick="document.querySelector('.offer').scrollIntoView({behavior:'smooth'})"><span>🎁</span>Offers</button>
+<button onclick="location.href='tel:+916280875701'"><span>📞</span>Contact</button>
+</nav>
+</div>
+
+<div class="modal" id="modal"><div class="sheet">
+<button class="close" onclick="closeCart()">×</button><h2>🛒 Your Cart</h2>
+<div id="cart"></div><h3>Total: ₹<span id="total">0</span></h3>
+<input class="field" id="name" placeholder="Your name">
+<input class="field" id="phone" placeholder="Phone number">
+<textarea class="field" id="address" rows="3" placeholder="Delivery address"></textarea>
+<button class="checkout" onclick="placeOrder()">ORDER ON WHATSAPP</button>
+</div></div>
+
+<script>
+const menu=[
+["Pizza","Kulhad Pizza","Onion, capsicum, tomato, sweet corn, paneer, black olives","120 / 150"],
+["Pizza","Fresh Farm Pizza","Onion, capsicum, tomato","100 / 200 / 300"],
+["Pizza","Cheese Corn Pizza","Cheese, corn, black olives","120 / 220 / 320"],
+["Pizza","Paneer Lover's Pizza","Onion, capsicum, paneer","120 / 220 / 320"],
+["Pizza","Extra Cheese Loaded Hunger's Pizza","Onion, capsicum, tomato, paneer, corn, olive, jalapenos","150 / 250 / 350"],
+["Pizza","Cheese Burst Supreme Pizza","Spread cheese, onion, capsicum, jalapenos, tomato, paneer, corn, olives","200 / 350 / 500"],
+["Momos","Steam Momos","", "60 / 30"],
+["Momos","Fry Momos","", "70 / 40"],
+["Momos","Gravy Momos","", "100"],
+["Momos","Chilli Momos","", "100"],
+["Momos","Pizza Momos","Delicious momos with a pizza-style filling and flavour","120"],
+["Momos","Kurkure Momos","", "120"],
+["Momos","Malayi Momos","", "120"],
+["Noodles","Veg Noodles","", "60 / 30"],
+["Noodles","Paneer Noodles","", "100 / 50"],
+["Chilli Potato","Full","", "100"],["Chilli Potato","Half","", "50"],
+["Chilli Paneer","Quarter","", "120"],["Chilli Paneer","Half","", "220"],["Chilli Paneer","Full","", "380"],
+["Wrap","Veg Wrap","", "60"],["Wrap","Paneer Wrap","", "80"],["Wrap","Cheese Corn Wrap","", "80"],
+["French Fries","Masala Fries","", "80 / 40"],["French Fries","Peri Peri Fries","", "90 / 50"],["French Fries","Cheese Fries","", "100 / 60"],
+["Burgers","Veg Fry Burger","", "30"],["Burgers","Veg Grill Burger","", "40"],["Burgers","Cheese Slice Burger","", "50"],["Burgers","Paneer Grill Burger","", "50"],["Burgers","Super Blast Burger","", "80"],["Burgers","Burj Khalifa Burger","", "100"],
+["Sandwich","Veg Grill Sandwich","", "60"],["Sandwich","Cheese Corn Sandwich","", "80"],["Sandwich","Paneer Sandwich","", "100"],["Sandwich","Super Blast Sandwich","", "120"],
+["Beverage","Coffee","", "20"],["Beverage","Kulhad Coffee","", "30"],["Beverage","Cold Coffee","", "60"],["Beverage","Banana Shake","", "40"],["Beverage","Mango Shake","", "60"],["Beverage","Chocolate Shake","", "70"],["Beverage","Oreo Shake","", "70"],["Beverage","Kitkat Shake","", "70"],["Beverage","Strawberry Shake","", "80"]
+];
+let cat="All",cart=[];
+const cats=["All",...new Set(menu.map(x=>x[0]))];
+document.getElementById("tabs").innerHTML=cats.map(c=>`<button class="${c==="All"?"active":""}" onclick="cat='${c}';setTabs();render()">${c==="All"?"🍽️ All":c}</button>`).join("");
+function setTabs(){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.textContent.replace("🍽️ ","")===cat))}
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=menu.filter(x=>(cat==="All"||x[0]===cat)&&(x[1]+" "+x[2]+" "+x[0]).toLowerCase().includes(q));
+ let groups={};list.forEach(x=>(groups[x[0]]??=[]).push(x));
+ document.getElementById("menu").innerHTML=Object.entries(groups).map(([g,items])=>`
+ <section><div class="sectionTitle">${g==="Pizza"?"🍕 ":""}${g}</div><div class="grid">
+ ${items.map(x=>{let p=x[3].split("/")[0].trim();return `<div class="item"><h3>${x[1]}</h3><div class="desc">${x[2]}</div><div class="row"><span class="price">₹${x[3]}</span><button class="add" onclick="add('${x[1].replace(/'/g,"\\'")}',${p})">ADD</button></div></div>`}).join("")}
+ </div></section>`).join("");
+}
+function add(n,p){cart.push({n,p});document.getElementById("count").textContent=cart.length}
+function openCart(){document.getElementById("modal").classList.add("show");let total=0;document.getElementById("cart").innerHTML=cart.length?cart.map(x=>{total+=x.p;return `<div class="cartrow"><span>${x.n}</span><b>₹${x.p}</b></div>`}).join(""):"<p>Your cart is empty.</p>";document.getElementById("total").textContent=total}
+function closeCart(){document.getElementById("modal").classList.remove("show")}
+function placeOrder(){if(!cart.length)return alert("Your cart is empty.");let n=document.getElementById("name").value.trim(),p=document.getElementById("phone").value.trim(),a=document.getElementById("address").value.trim();if(!n||!p||!a)return alert("Please enter your name, phone number and delivery address.");let t=cart.reduce((s,x)=>s+x.p,0),m=`New Order - The Hunger's Express\nName: ${n}\nPhone: ${p}\nAddress: ${a}\n\n`+cart.map(x=>`${x.n} - ₹${x.p}`).join("\n")+`\n\nTotal: ₹${t}`;location.href="https://wa.me/916280875701?text="+encodeURIComponent(m)}
+render();
+</script>
+</body>
+</html>
